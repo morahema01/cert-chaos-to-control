@@ -1,0 +1,41 @@
+services:
+  ejbca-db:
+    image: mariadb:11
+    container_name: ejbca-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ejbca
+      MARIADB_USER: ejbca
+      MARIADB_PASSWORD: ${EJBCA_DB_PASSWORD}
+    volumes:
+      - ejbca-db:/var/lib/mysql
+    networks: [pki]
+  ejbca:
+    image: keyfactor/ejbca-ce:latest
+    container_name: ejbca
+    hostname: ejbca.corp.local
+    restart: unless-stopped
+    depends_on: [ejbca-db]
+    environment:
+      DATABASE_JDBC_URL: jdbc:mariadb://ejbca-db:3306/ejbca?characterEncoding=UTF-8
+      DATABASE_USER: ejbca
+      DATABASE_PASSWORD: ${EJBCA_DB_PASSWORD}
+      TLS_SETUP_ENABLED: "true"
+      JAVA_OPTS_CUSTOM: -Xms512m -Xmx1536m
+      LOG_LEVEL_APP: INFO
+    ports: ["8080:8080", "8443:8443"]
+    networks: [pki]
+  nginx:
+    image: nginx:alpine
+    container_name: nginx
+    restart: unless-stopped
+    ports: ["443:443"]
+    volumes:
+      - /opt/cert-chaos-to-control/certs:/etc/nginx/certs:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [pki]
+volumes:
+  ejbca-db:
+networks:
+  pki:

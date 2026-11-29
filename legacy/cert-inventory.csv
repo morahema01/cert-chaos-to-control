@@ -1,0 +1,2 @@
+Hostname,Port,CN,Issuer,Expiry,Owner,Notes
+legacy-app.corp.local,443,legacy-app.corp.local,Corp-Root-CA,2028-11-22,IT Ops,Renew manually

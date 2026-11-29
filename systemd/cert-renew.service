@@ -1,0 +1,5 @@
+[Unit]
+Description=Renew expiring certificates from EJBCA
+[Service]
+Type=oneshot
+ExecStart=/opt/cert-chaos-to-control/scripts/renew.sh

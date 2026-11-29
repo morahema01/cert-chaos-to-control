@@ -1,0 +1,6 @@
+ALGORITHM    PUBKEY_B   SIG_B      CERT_B    
+RSA2048      294        256        779       
+ECP-256      91         72         383       
+ML-DSA-44ML-DSA-44 1334       2420       3981      
+ML-DSA-65ML-DSA-65 1974       3309       5510      
+ML-DSA-87ML-DSA-87 2614       4627       7468      

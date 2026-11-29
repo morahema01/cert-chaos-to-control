@@ -1,0 +1,5 @@
+legacy-app.corp.local
+shadow.corp.local
+app.corp.local
+adserver.corp.local
+partner-gw.corp.local

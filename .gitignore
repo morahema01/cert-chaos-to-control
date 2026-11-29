@@ -1,0 +1,10 @@
+*.key
+*.pfx
+*.p12
+*.csr
+.env
+certs/
+clients/
+pile/
+db-certs/
+admin/

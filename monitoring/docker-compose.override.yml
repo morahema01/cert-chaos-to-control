@@ -1,0 +1,7 @@
+services:
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: node-exporter
+    restart: unless-stopped
+    command: ["--collector.disable-defaults", "--collector.textfile", "--collector.textfile.directory=/textfile"]
+    volumes: ["./textfile:/textfile:ro"]
